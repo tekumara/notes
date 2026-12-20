@@ -57,12 +57,14 @@ Allow a step, or set of steps, to be reused across jobs.
 
 - Won't run if there's a merge conflict, resolve that first.
 - Have write permissions to the repo, if run from a branch in the same repository, but not from external forks.
+- Executes the workflow file from the PR's merge commit rather than `main`
+- Runs from outside first-time contributors may require maintainer approval before running
 
 ## pull_request_target
 
 Workflows triggered via a `pull_request_target` event:
 
-- have write permission to the target repository
+- have write permission to the base repository
 - can access target repository secrets
 - run in the context of the base of the pull request, not the merge commit, to prevent execution of unsafe code in the PR, ie: [actions/checkout will checkout main](https://github.com/actions/checkout/pull/321#issuecomment-702961848) for a PR targeting main.
 - don't require [explicit approval when running for first time contributors to the repo](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#controlling-changes-from-forks-to-workflows-in-public-repositories)
@@ -97,7 +99,3 @@ When triggered by `release: [published]` the workflow used is that of the target
 ### Workflow does not have 'workflow_dispatch' trigger
 
 The dispatch event runs the workflow at commit `ref`. Make sure the workflow exists at that ref.
-
-### Workflow dispatch does not trigger
-
-You can't use a GITHUB_TOKEN to
