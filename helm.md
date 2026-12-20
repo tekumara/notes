@@ -35,3 +35,5 @@ An include references a value that doesn't exist.
 ## UPGRADE FAILED has no deployed releases
 
 Helm can't find any existing releases to upgrade. Make sure `helm upgrade --install` is being used. Check to see if there are any pending releases it tries to upgrade but can't find, eg: `helm ls -a` and uninstall them.
+
+## pending-upgrade

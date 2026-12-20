@@ -42,7 +42,7 @@ A pod is ready when its [`Ready` condition](https://kubernetes.io/docs/concepts/
 
 All pods have the ready condition regardless of whether they are part of a service. For pods attached to a service, the ready condition is used to add / remove them from the service.
 
-Helm with `--wait` helm will wait until resources are in the ready state, ie: for pods, the `Ready` condition true.
+Helm with `--wait` helm will wait until resources are in the ready state, eg: for Deployments this means `replicas` - `maxUnavailable` pods have the `Ready` condition set to true.
 
 ## Resources
 
