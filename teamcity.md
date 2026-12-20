@@ -97,22 +97,31 @@ On the Build logs tab change _All Messages_ -> _Verbose_.
 
 TeamCity is generating settings for the project from Kotlin.
 
-### Pending changes are not detected
+### Pending changes are not detected / Waiting for status to be reported (on github checks)
 
-First check the VCS root and see when the period scheduler last ran (via Edit configuration - Version Control Settings), eg:
+First check if the commit hook is active via either 
 
-```
-(git) awesome-app belongs to Team Awesome / Amazing App
-    Commit hook is inactive
-    Latest check for changes: 14:54 (periodical run by the schedule)
-    Changes checking interval: 1m
-```
+1)  VCS root - Usages Report and see when the period scheduler last ran (via Settings - VCS Roots - View Usages), 
+
+| Project with Versioned Settings | Commit hook | Latest check for changes | Changes checking interval |
+|---|---|---:|---:|
+| My Awesome app | Active | 19:18 | 4h |
+
+2) the Build Configuration - Version Control page
+
+Commit hook is active 
+Latest check for changes: 19:18 (periodical run by the schedule)
+Changes checking interval: 4h
 
 If the commit hook is inactive, reinstate it.
 
 Manually trigger a check for changes via _Actions - Check for pending changes_ (might take a minute or two). This should bring the periodic scheduler back to life.
 
+If the commit hook is active, check if there are any pending changes on the build (see next section)
+
 ### Pending changes but builds are not triggering
+
+Have a look at the Build configuration overview page. Do you see any pending changes? Look for a reason, eg: "There are no idle compatible agents which can run this build".
 
 Make sure the build configuration has a trigger. Check the [trigger rules](https://www.jetbrains.com/help/teamcity/configuring-build-triggers.html) to understand when they fire.
 
@@ -124,6 +133,12 @@ If you have a trigger with a [branch filter](https://www.jetbrains.com/help/team
 ```
 
 Changes to a branch filter in Kotlin will take effect in the first commit **after** the commit that updates the UI. The UI is updated when the commit containing the updated branch filter is merged to the default branch.
+
+## There are no idle compatible agents which can run this build
+
+Check the Build configuration - Compatible Agents tab.
+
+Identify the unmet requirements. Make required changes to your build configuration and merge them to main to take effect.
 
 ### VCS trigger rules are ignored
 
@@ -207,22 +222,28 @@ This can happen when the UI can write to the VCS root but it is out of sync with
 
 If the error is `Expected build feature is not found` try removing the UI patch code from the repo.
 
-### Cannot find previous revision of project ... Please commit current project settings into VCS first
+### Versioned Settings sync stops or cannot find the previous revision
 
-When loading project settings from VCS, this will occur if a change was made in the UI that wasn't committed.
-The message will contain `skip updating settings to revision SHA` where SHA is the head commit on the VCS.
+The import first showed:
 
-The settings in the UI need to be flushed to the VCS by committing them, or if you can't because the branch is protected:
+```text
+Cannot update settings from VCS to revision <revision> because synchronization with VCS has been stopped due to: unknown reason
+```
 
-1. Enable editing
-1. Synchronization disabled
-1. Apply
-1. Synchronization enabled
-1. Settings format: Kotlin
-1. Apply
-1. Load project settings from VCS
+After selecting `Load project settings from VCS`, TeamCity showed:
 
-NB: You can ignore the popup "Versioned settings configuration change is not supported by the currently used format"
+```text
+Cannot find the last committed revision of the project, skip updating settings to revision <revision>. Please commit current project settings into VCS first or disable / enable versioned settings to reset the current state.
+```
+
+When VCS is the source of truth, do not commit stale TeamCity settings back to VCS. Reset synchronization in the UI:
+
+1. Select `Synchronization disabled` and click `Apply`.
+2. Select `Synchronization enabled`. Confirm the correct VCS root and `Settings format: Kotlin`, then click `Apply`.
+3. If `Existing Project Settings Detected` appears and lists an unrecognized project, choose `Import settings from VCS`, not `Overwrite settings in VCS`.
+4. Check `Current Status` for `Changes from VCS are applied to project settings` and the expected revision.
+
+TeamCity applied the merged revision after this reset.
 
 ### Editing of the project settings is disabled
 

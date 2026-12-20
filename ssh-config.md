@@ -91,8 +91,8 @@ Host xbmc
 ControlMaster / ControlPath - shared connections.
 
 Creates a master connection the first time you connect. Subsequent connections can reuse the existing master connection.
-To check if you have a master connection: `ssh -O exit xbmc`
-To close a master connection: `ssh -O check xbmc`
+To check if you have a master connection: `ssh -O check xbmc`
+To close a master connection: `ssh -O exit xbmc`
 
 ControlPersist - persistent connections. That will cause connections to hang around for 4 hours (or whatever time you specify) after you log out, ready to spring back into life if you request another connection to the same server during that time.
 
