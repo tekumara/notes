@@ -17,6 +17,24 @@ If there are multiple possible merge bases, it'll pick the most recent one. `git
 
 If either commit is omitted, the HEAD is used its place, eg: `main
 
+## Range diff
+
+`git range-diff` compares two versions of a commit series, rather than the files at two endpoints. It's useful after a rebase or when revising a PR: it shows which commits changed, disappeared, or were added.
+
+```sh
+git range-diff e8012e3..efb389f 61707ff..b04bad3
+#              old series           new series
+```
+
+Each `A..B` selects commits after `A` through `B`. Git matches commits by their patches, even if their hashes or positions changed:
+
+- `=`: effectively the same commit
+- `!`: matched commit whose patch or message changed; a diff follows
+- `<`: commit only in the old series
+- `>`: commit only in the new series
+
+Unlike `git diff oldtip newtip`, which compares the final trees, `git range-diff` shows how the sequence of commits was revised. Here, `..` selects commits in each series; it isn't the endpoint comparison that `git diff A..B` performs.
+
 ## Stats
 
 `git diff --stat [<path>...]` Show number of lines changed per file and in total

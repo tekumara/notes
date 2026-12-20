@@ -13,6 +13,16 @@ A fast-forward merge moves the branch pointer to a future commit. No new merge c
 
 A non fast-forward merge, eg: `git merge --no-ff work` will create a new merge commit contains changes and two parents - the current branch and work.
 
+## Fast-forward main when another branch is checked out
+
+From another local branch other than main:
+
+```
+git fetch . HEAD:main
+```
+
+Will fast forward (or abort if it can't) `main` to the currently checked out branch (ie: HEAD). 
+
 ## Resolving conflicts during merge
 
 Conflicts appear as unmerged files in `git status`.

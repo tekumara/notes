@@ -93,6 +93,13 @@ List local branches without a remote tracking branch:
 git branch -r | awk '{print $1}' | egrep -v -f /dev/fd/0 <(git branch -vv) | awk '{print $1}'
 ```
 
+Delete local branches without a remote tracking branch:
+
+
+```
+git branch -r | awk '{print $1}' | egrep -v -f /dev/fd/0 <(git branch -vv) | awk '{print $1}' | xargs git branch -D
+```
+
 Delete branches merged into main
 
 ```
