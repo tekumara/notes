@@ -18,6 +18,10 @@ For both a login and non-login shell, env vars from the parent will be inherited
 
 However because a login shell executes /etc/profile, on Mac OS this calls [path_helper](https://github.com/yb66/path_helper?tab=readme-ov-file#why-replace-it) which moves the system paths (eg: `/usr/*`, `/System/*` etc) to the front of `PATH`. This will affect shims like pyenv, fnm etc. that override system paths.
 
+## macos
+
+> Unfortunately, unlike in Linux, standalone macOS terminals all run as login shells by default, since macOS does not run a login shell when the user logs into the system. 
+
 ## References
 
 - [Configuring your login sessions with dot files](http://mywiki.wooledge.org/DotFiles)

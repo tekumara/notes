@@ -121,6 +121,8 @@ Or remove parallel planning.
 
 `Error: Running atlantis apply is disabled.` check the global lock on the atlantis instance page.
 
+`file does not exist` there is no plan. Run `atlantis plan` first.
+
 ### Failed to install provider
 
 ```

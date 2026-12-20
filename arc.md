@@ -26,3 +26,10 @@ Calendar Notifications
 Short cuts
 
 - Inspect element: cmd+opt+c
+
+## Settings
+
+View - show toolbar
+
+Advanced
+- When opening Arc, restore windows from previous session

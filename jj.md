@@ -184,16 +184,23 @@ jj metaedit --update-change-id <commit-id>
 `@+` the child (next) revision.  
 `::x` ancestors of x, including x (ie: branches ending in x)  
 `x::` descendants of x, including x.
-`x..` Revisions that are not ancestors of x, ie: not on the branch that ends with x (inclusive), eg: `main@origin..` are commits not in branch main@origin. `main..@` will show commits on the current branch until main, ie: that are ancestors of `@` but not ancestors of main. `main..` shows all commits not on `main`, so it can include changes from other branches, not just your current one.
-`heads(x)` within the set x, those commits that have no ancestors (they may have ancestors outside the set x).  
+`x..` Revisions that are not ancestors of x, ie: not on the branch that ends with x (inclusive), eg: `main@origin..` are commits not in branch main@origin. `main..@` will show commits on the current branch until main, ie: that are ancestors of `@` but not ancestors of main. `main..` shows all commits not on `main`, so it can include changes from other branches, not just your current one, ie: its equivalent to `main..visible_heads()`.
+`heads(x)` within the set x, those commits that have no ancestors (they may have ancestors outside the set x).
 `heads(::@ & bookmarks())` intersection of ancestors of current revision and bookmarks, that are heads (ie: have no ancestors in this set), eg: "bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@-"
 `::` or `all()` all commits
 
 [Built-in aliases](https://jj-vcs.github.io/jj/latest/revsets/#built-in-aliases):
 
 `trunk()` is head of default bookmark for default remote, eg: main@origin
-`immutable_heads()` is `present(trunk()) | tags() | untracked_remote_bookmarks()` ie: all the tips on origin.
-`immutable_heads()..` local bookmarks and commits not on trunk
+`immutable_heads()` is `trunk() | tags() | untracked_remote_bookmarks() | untracked_remote_tags()` ie: all the tips on origin.
+`immutable_heads()..` not an ancestor of an immutable head, ie: mutable work, including local bookmarks or tracked remote bookmarks
+`builtin_log()` is `present(@) | ancestors(immutable_heads().., 2) | trunk()`. The default value of `revsets.log`.
+
+To list alias definitions, including defaults:
+
+```
+jj config list --include-defaults revset-aliases
+```
 
 ## split
 

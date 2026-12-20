@@ -12,7 +12,7 @@ During restore, System Data temporarily holds backup files. When apps first laun
 
 ### Computer vs iCloud
 
-Computer restores are triggered from another device, eg: via Finder or iTunes or idevicebackup2.
+Computer restores are triggered from another device, eg: an iPhone transfer or via Finder or iTunes or idevicebackup2.
 
 iCloud restores are better if you want to minimise disk usage, and are easier to perform, but they are not a full restore of app data, unlike a computer restore, eg:
 
@@ -26,7 +26,7 @@ These will need to be triggered in-app after an iCloud restore, but aren't neede
 
 #### WhatsApp
 
-If not using Computer backup, **create an explicit iCloud backup in WhatsApp before resetting or transferring phones**.
+If not using Computer backup, **create an explicit iCloud backup in WhatsApp before resetting or transferring phones**. This is the backup that will be restored, and if its not recent you will be missing messages.
 
 On restore, your security code will change. Computer restores will be treated as a phone transfer, so you'll have to reauthenticate your number.
 
@@ -34,13 +34,17 @@ On restore, your security code will change. Computer restores will be treated as
 
 Only syncs reading list and bookmarks to iCloud. Open tabs are NOT synced.
 
+#### Firefox
+
+Computer backup will sync tabs. 
+
 #### Wallet
 
 Restored via both iCloud and computer restores (need to double check this works without an iCloud account connected) but need to be manually reactivated.
 
 #### Signal
 
-Computer backup nor iCloud backup does not contain chat history. Needs old phone to transfer chats to the new phone.
+Computer backup nor iCloud backup contains chat history. **Needs old phone** to transfer chats to the new phone - requires both devices to have the Local Network permission.
 
 ## References
 

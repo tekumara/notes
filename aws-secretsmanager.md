@@ -50,6 +50,19 @@ Get value
 aws secretsmanager get-secret-value --secret-id topsecret | jq -r .SecretString
 ```
 
+Get a secret using a Kubernetes pod's AWS credentials and Python. The container needs `boto3` and AWS permission to read the secret.
+
+```bash
+kubectl exec -n example-namespace deploy/example-app -- \
+  /workdir/.venv/bin/python -c '
+import boto3
+client = boto3.client("secretsmanager", region_name="us-east-1")
+print(client.get_secret_value(SecretId="topsecret")["SecretString"])
+'
+```
+
+Use the container's virtualenv Python so it can import the installed dependencies. Adjust the interpreter path for your image. This prints the secret to your terminal.
+
 Set secret value from clipboard
 
 ```

@@ -36,6 +36,10 @@ op read op://Personal/my-gh-app.private-key/'Private Key' | gh secret set APP_PR
 
 `Settings -> Browser -> Add Browser` this allows browsers that have the extension installed to access the 1password native app. Without this, the browser extension can still access the vault but it needs to do an unlock itself.
 
-```
+## No accounts configured for use with 1Password CLI
 
-```
+You need to grant your terminal access to data from other apps ie: `SystemPolicyAppData`
+
+See [If you see “No accounts configured” on macOS 27 Golden Gate](https://www.1password.dev/cli/app-integration#if-you-see-%E2%80%9Cno-accounts-configured%E2%80%9D-on-macos-27-golden-gate).
+
+This can be reset using `tccutil reset SystemPolicyAppData $CFBundleIdentifier`
