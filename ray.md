@@ -7,6 +7,7 @@
 - an actor model for stateful computation
 - [service discovery/binding](https://docs.ray.io/en/latest/serve/key-concepts.html#servehandle-composing-deployments)
 - [gpu sharing](https://docs.ray.io/en/latest/serve/scaling-and-resource-allocation.html#fractional-cpus-and-fractional-gpus)
+- multi-process so good for scaling CPU bound work blocked by the GIL
 - process management ie: restarting processes that have died
 - [memory monitoring](https://docs.ray.io/en/latest/ray-core/scheduling/ray-oom-prevention.html) and pre-emptive killing of tasks/actors when memory > 95% usage to avoid SIGKILLs from the Linux OOM.
 - used of shared memory via /dev/shm for processes on the same host

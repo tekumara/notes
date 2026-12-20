@@ -32,3 +32,5 @@ CHANNEL_ID starts with `C`
 
 The workspace URL can be found by clicking the workspace name in the Top Left corner of the Slack desktop app.
 The channel ID can be found a channel's details page at the bottom of the About tab.
+
+## Preferences

@@ -12,3 +12,4 @@ Flags/env var:
 When inside less:
 
 `:n` move to next file
+`-N` toggle line numbers

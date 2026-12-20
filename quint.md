@@ -2,7 +2,11 @@
 
 > Contrary to what engineers are likely to expect from programming languages, evaluation of expressions in TNT never advance the state (arguably with the exception of then?): evaluation of expressions only determines values which can be used to describe the properties of, or relations between, states.
 
-https://github.com/informalsystems/quint/discussions/435
+https://github.com/quint-co/quint/discussions/372#discussioncomment-4313816
+
+See also https://github.com/informalsystems/quint/discussions/435
+
+## all
 
 > In this case, all side effects (lazy assignments) produced by a*1, ..., a*{i+1} are erased, and the operator returns false. If all actions evaluate to true, all their side effects are applied, and the operator returns true.
 

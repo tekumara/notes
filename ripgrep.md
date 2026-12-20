@@ -82,6 +82,8 @@ rg -Tjs # ignores *.js, *.jsx, *.vue
 # So if the order is reversed, conftest.py will be included.
 rg --glob '*.py' --glob '!conftest.py' --no-heading "import AppSettings"
 
+# ignore files in the sessions subdir
+rg -i --glob '!**/sessions/**'
 ```
 
 In above examples the implicit path to search is `.` (the current directory).

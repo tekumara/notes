@@ -56,3 +56,9 @@ npm -g pyright
 This may be [different from the npm](https://github.com/nodejs/node/issues/18024#issuecomment-355848073) (see `npm config get prefix`).
 
 You can override the global node_modules location using, eg: `NODE_PATH=/usr/local/lib/node_modules`
+
+## macOS system CA store
+
+`NODE_USE_SYSTEM_CA=1` tells Node to use the operating system's CA store. On macOS this consults the Keychain via Security.framework (`SecItemCopyMatching`). Pi initializes its Undici HTTP dispatcher before handling CLI arguments, so even `pi --help` and `pi --version` can trigger the lookup. In the Nono profile, `deny_keychains_macos` blocks `com.apple.SecurityServer`; this is a certificate-trust lookup, not Pi retrieving API tokens, and the help command still succeeds.
+
+For a metadata-only invocation, `env -u NODE_USE_SYSTEM_CA pi --help` avoids the lookup. That also means certificates installed only in Keychain won't be trusted by that process. `NODE_USE_SYSTEM_CA` was set in the session environment; its source wasn't found in the shell, mise, or Nono config files checked.
